@@ -1,20 +1,21 @@
 import os, shutil
 
 def main():
-    pass
-
-def recursion_of_doom():
     if os.path.exists("public"):
         shutil.rmtree("public")
     if not os.path.exists("public"):
         os.mkdir("public")
-    source = "static"
-    for name in os.listdir(source):
-        full_source_path = os.path.join(source, name)
-        if os.path.isdir(full_source_path):
-            os.mkdir(full_source_path)
-        elif os.path.isfile(full_source_path):
-            shutil.copy(full_source_path, "public")
+    recursion_of_doom("static", "public")
+
+def recursion_of_doom(src, dest):
+    for name in os.listdir(src):
+        src_path = os.path.join(src, name)
+        dst_path = os.path.join(dest, name)
+        if os.path.isdir(src_path):
+            os.mkdir(dst_path)
+            recursion_of_doom(src_path, dst_path)
+        elif os.path.isfile(src_path):
+            shutil.copy(src_path, dst_path)
 
 if __name__ == '__main__':
     main()
