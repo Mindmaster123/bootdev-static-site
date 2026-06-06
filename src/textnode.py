@@ -1,6 +1,6 @@
 from enum import Enum
 from htmlnode import LeafNode, ParentNode
-import re
+import re, os
 
 class TextType(Enum):
     TEXT = "plain"
@@ -188,3 +188,17 @@ def markdown_to_html_node(markdown):
 def text_to_children(text):
     return [text_node_to_html_node(node) for node in text_to_textnodes(text)]
 
+def extract_title(markdown):
+    if markdown.startswith("#"):
+        return markdown[1:].strip()
+    raise Exception
+
+def generate_page(from_path, template_path, dest_path):
+    print(f"Generating page from {from_path} to {dest_path} using {template_path}")
+    with open(from_path, "r") as f: from_ = f.read()
+    with open(template_path, "r") as f: template = f.read()
+    content = markdown_to_html_node(from_).to_html()
+    title = extract_title(from_)
+    template = template.replace("{{ Title }}", title).replace("{{ Content }}", content)
+    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+    with open(dest_path, "w") as f: f.write(template)
