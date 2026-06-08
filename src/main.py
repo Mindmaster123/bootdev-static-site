@@ -1,5 +1,5 @@
 import os, shutil
-from textnode import generate_page
+from textnode import generate_pages_recursive
 
 def main():
     if os.path.exists("public"):
@@ -17,7 +17,7 @@ def recursion_of_doom(src, dest):
             recursion_of_doom(src_path, dst_path)
         elif os.path.isfile(src_path):
             shutil.copy(src_path, dst_path)
-    generate_page("content/index.md", "template.html", "public/index.html")
+    generate_pages_recursive("content", "template.html", "public")
 
 if __name__ == '__main__':
     main()

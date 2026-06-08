@@ -1,6 +1,7 @@
 from enum import Enum
 from htmlnode import LeafNode, ParentNode
 import re, os
+from pathlib import Path
 
 class TextType(Enum):
     TEXT = "plain"
@@ -202,3 +203,13 @@ def generate_page(from_path, template_path, dest_path):
     template = template.replace("{{ Title }}", title).replace("{{ Content }}", content)
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
     with open(dest_path, "w") as f: f.write(template)
+
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+    for name in os.listdir(dir_path_content):
+        src_path = os.path.join(dir_path_content, name)
+        dst_path = os.path.join(dest_dir_path, name)
+        if os.path.isdir(src_path):
+            generate_pages_recursive(src_path, template_path, dst_path)
+        elif os.path.isfile(src_path):
+            dst_path = Path(dst_path).with_suffix(".html")
+            generate_page(src_path, template_path, dst_path)
