@@ -23,7 +23,7 @@ def recursion_of_doom(src, dest):
             recursion_of_doom(src_path, dst_path)
         elif os.path.isfile(src_path):
             shutil.copy(src_path, dst_path)
-    #generate_pages_recursive("content", "template.html", "docs")
+    generate_pages_recursive("content", "template.html", "docs", base_path)
 
 def generate_page(from_path, template_path, dest_path, basepath):
     print(f"Generating page from {from_path} to {dest_path} using {template_path}")
